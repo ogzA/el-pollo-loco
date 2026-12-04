@@ -75,8 +75,7 @@ export class AudioHub {
 		AudioHub.BACKGROUND_MUSIC,
 	];
 
-	// Am Anfang stumm, der Nutzer kann den Ton selbst einschalten (Local Storage)
-	static isMuted = localStorage.getItem("isMuted") !== "false";
+	static isMuted = localStorage.getItem("isMuted") === "true";
 
 	/**
 	 * Plays a single audio file (not when the sound is muted).
