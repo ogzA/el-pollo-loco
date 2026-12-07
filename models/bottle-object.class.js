@@ -1,6 +1,10 @@
 import { CollectableObject } from "./collectable-object.class.js";
 
+/**
+ * A salsa bottle on the ground that the character can collect.
+ */
 export class BottleObject extends CollectableObject {
+	/** Marks the object as a bottle for the collect check in the world. */
 	isBottle = true;
 	/**
 	 * Creates a bottle on the ground at a random x position.

@@ -1,8 +1,14 @@
 import { MovableObject } from "./movable-object.class.js";
 
+/**
+ * One layer image of the background.
+ */
 export class BackgroundObject extends MovableObject {
+	/** Height of the canvas in px, used to put the image at the bottom. */
 	canvasHeight = 480;
+	/** Width of the image in px. */
 	width = 1024;
+	/** Height of the image in px. */
 	height = 480;
 
 	/**

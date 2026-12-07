@@ -3,12 +3,20 @@ import { ImageHub } from "./image-hub.class.js";
 import { IntervalHub } from "./interval-hub.class.js";
 import { MovableObject } from "./movable-object.class.js";
 
+/**
+ * A salsa bottle that the character throws.
+ */
 export class ThrowableObject extends MovableObject {
+	/** Tells isAboveGround() that the bottle always falls. */
 	alwaysFalls = true;
+	/** True after the bottle hit an enemy. */
 	isBroken = false;
+	/** Time of the break in ms, used to end the splash animation. */
 	brokenTime = 0;
 
+	/** Images of the flying bottle. */
 	FLYING_BOTTLES = ImageHub.BOTTLES.flying;
+	/** Images of the splash when the bottle breaks. */
 	SPLASH_BOTTLES = ImageHub.BOTTLES.splash;
 
 	/**

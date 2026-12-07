@@ -1,6 +1,10 @@
 import { CollectableObject } from "./collectable-object.class.js";
 
+/**
+ * A coin that the character can collect.
+ */
 export class CoinObject extends CollectableObject {
+	/** Marks the object as a coin for the collect check in the world. */
 	isCoin = true;
 
 	/**
