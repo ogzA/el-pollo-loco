@@ -3,10 +3,17 @@ import { ImageHub } from "./image-hub.class.js";
 import { IntervalHub } from "./interval-hub.class.js";
 import { MovableObject } from "./movable-object.class.js";
 
+/**
+ * A normal chicken that walks to the left.
+ */
 export class Chicken extends MovableObject {
+	/** Images of the walking chicken. */
 	IMAGES_WALKING = ImageHub.CHICKEN.move;
+	/** Image of the dead chicken. */
 	IMAGES_DEAD = ImageHub.CHICKEN.dead;
+	/** Energy the character loses when this chicken touches it. */
 	damage = 10;
+	/** Space between the image edges and the collision frame in px. */
 	offset = {
 		top: 6,
 		right: 3,
