@@ -1,9 +1,14 @@
 import { DrawableObject } from "./drawable-object.class.js";
 import { ImageHub } from "./image-hub.class.js";
 
+/**
+ * Status bar for the collected bottles.
+ */
 export class BottleBar extends DrawableObject {
+	/** Images of the bar, from 0 to 100. */
 	STATUS_IMAGES = ImageHub.STATUS_BAR.bottles;
 
+	/** Collected bottles in percent (0–100). */
 	percentage = 0;
 
 	/**
@@ -24,7 +29,7 @@ export class BottleBar extends DrawableObject {
 	 * @param {number} percentage - value between 0 and 100
 	 */
 	setPercentage(percentage) {
-		this.percentage = percentage; // => 0 ... 5
+		this.percentage = percentage;
 		let path = this.STATUS_IMAGES[this.resolveImageIndex()];
 
 		this.img = this.imageCache[path];

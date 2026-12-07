@@ -1,9 +1,14 @@
 import { DrawableObject } from "./drawable-object.class.js";
 import { ImageHub } from "./image-hub.class.js";
 
+/**
+ * Status bar for the life of the endboss.
+ */
 export class EndbossBar extends DrawableObject {
+	/** Images of the bar, from 100 to 0 (reverse order). */
 	STATUS_IMAGES = ImageHub.STATUS_BAR.endboss;
 
+	/** Life of the endboss in percent (0–100). */
 	percentage = 100;
 
 	/**
@@ -24,7 +29,7 @@ export class EndbossBar extends DrawableObject {
 	 * @param {number} percentage - value between 0 and 100
 	 */
 	setPercentage(percentage) {
-		this.percentage = percentage; // => 0 ... 5
+		this.percentage = percentage;
 		let path = this.STATUS_IMAGES[this.resolveImageIndex()];
 		this.img = this.imageCache[path];
 	}
