@@ -3,8 +3,11 @@ import { World } from "../models/world.class.js";
 import { initLevel } from "../levels/level1.js";
 import { AudioHub } from "../models/audio-hub.class.js";
 
+/** The canvas element of the game. */
 let canvas;
+/** The current game world, created new on every start. */
 let world;
+/** Saves the pressed keys. The same object is used by the world and the touch buttons. */
 const keyboard = new Keyboard();
 
 /**
@@ -101,6 +104,7 @@ function toggleFullscreen() {
 
 /**
  * Connects all buttons with their functions as soon as the page is ready.
+ * It runs on "DOMContentLoaded" and does not wait for "load", because on the iPhone "load" comes late (images and sounds).
  */
 function initPage() {
 	addButtonEvents();
@@ -171,9 +175,10 @@ function addClickEvent(id, callback) {
 	document.getElementById(id).addEventListener("click", callback);
 }
 
-// keyCode ist deprecated. key property nutzen: https://www.w3schools.com/Jsref/event_key_key.asp
 /**
  * Sets the pressed key in the keyboard object.
+ * Uses the key property, because keyCode is deprecated.
+ * @see https://www.w3schools.com/Jsref/event_key_key.asp
  * @param {KeyboardEvent} e - keyboard event
  * @param {boolean} isPressed - true on keydown, false on keyup
  */
@@ -194,5 +199,4 @@ function setKey(e, isPressed) {
 document.addEventListener("keydown", (e) => setKey(e, true));
 document.addEventListener("keyup", (e) => setKey(e, false));
 
-// Nicht auf "load" warten: auf dem iPhone kommt "load" erst spät (Bilder und Sounds)
 document.addEventListener("DOMContentLoaded", initPage);

@@ -7,6 +7,7 @@ import { Endboss } from "../models/endboss.class.js";
 import { BottleObject } from "../models/bottle-object.class.js";
 import { CoinObject } from "../models/coin-object.class.js";
 
+/** The current level. initLevel() creates it new on every start. */
 export let level1;
 
 /**
@@ -52,6 +53,7 @@ function createCollectables() {
 	return collectables;
 }
 
+/** Background images: air and three layers, placed 5 times next to each other (from x = -1024 to 1024 * 3). Created once and used again on every restart. */
 const backgroundObjects = [
 	new BackgroundObject("./assets/img/5_background/layers/air.png", -1024),
 	new BackgroundObject(
