@@ -39,10 +39,10 @@ export class Endboss extends MovableObject {
 	}
 
 	/**
-	 * Removes 15 energy from the endboss, restarts the hurt animation and plays the sound.
+	 * Removes 20 energy from the endboss, restarts the hurt animation and plays the sound.
 	 */
 	hit() {
-		super.hit(15);
+		super.hit(20);
 		this.currentImage = 0;
 		AudioHub.playOne(AudioHub.ENDBOSS_HURT);
 	}
