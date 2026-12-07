@@ -1,17 +1,32 @@
+/**
+ * Base class for all objects that are drawn on the canvas.
+ */
 export class DrawableObject {
+	/** Position from the left in px. */
 	x = 120;
+	/** Position from the top in px. */
 	y = 280;
 
+	/** Height of the image in px. */
 	height = 150;
+	/** Width of the image in px. */
 	width = 100;
+	/** The image that is drawn right now. */
 	img;
+	/** Loaded images of the animations. The key is the image path. */
 	imageCache = {};
+	/** Counter for the animation, picks the next image. */
 	currentImage = 0;
 
+	/** Real x of the collision frame, set by getRealFrame(). */
 	rX;
+	/** Real y of the collision frame, set by getRealFrame(). */
 	rY;
+	/** Real width of the collision frame, set by getRealFrame(). */
 	rW;
+	/** Real height of the collision frame, set by getRealFrame(). */
 	rH;
+	/** Space between the image edges and the collision frame in px. */
 	offset = {
 		top: 0,
 		right: 0,

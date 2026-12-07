@@ -1,18 +1,30 @@
 import { DrawableObject } from "./drawable-object.class.js";
 import { IntervalHub } from "./interval-hub.class.js";
 
+/**
+ * Base class for all objects that move, fall and can get hit.
+ */
 export class MovableObject extends DrawableObject {
+	/** Horizontal speed in px per move step. */
 	speed = 0.15;
+	/** True if the object looks to the left. Then the image is mirrored. */
 	otherDirection = false;
+	/** Vertical speed. A positive value goes up, a negative value falls. */
 	speedY = 0;
+	/** Gravity: speedY gets smaller by this value on every tick. */
 	acceleration = 2.5;
+	/** Life from 0 to 100. */
 	energy = 100;
+	/** Number of collected bottles (used by the character). */
 	bottles = 0;
+	/** Number of collected coins (used by the character). */
 	coins = 0;
+	/** Time of the last hit in ms. */
 	lastHit = 0;
 
 	/**
-	 * Starts the gravity. On the ground speedY is set to 0.
+	 * Starts the gravity. On the ground speedY is set to 0,
+	 * so a negative speedY really means falling (needed by isCollidingFromTop()).
 	 */
 	applyGravity() {
 		IntervalHub.startInterval(() => {
@@ -20,7 +32,6 @@ export class MovableObject extends DrawableObject {
 				this.y -= this.speedY;
 				this.speedY -= this.acceleration;
 			} else {
-				// Am Boden zurücksetzen, damit speedY < 0 wirklich "fällt" bedeutet
 				this.speedY = 0;
 			}
 		}, 1000 / 25);
@@ -32,7 +43,6 @@ export class MovableObject extends DrawableObject {
 	 */
 	isAboveGround() {
 		if (this.alwaysFalls) {
-			// Throwable Objects should always fall
 			return true;
 		} else {
 			return this.y < 90;
@@ -41,11 +51,11 @@ export class MovableObject extends DrawableObject {
 
 	/**
 	 * Checks if this object overlaps with another object.
+	 * The frames are calculated fresh here, because x is negative in draw() while an image is mirrored.
 	 * @param {MovableObject} mo - other object
 	 * @returns {boolean} true on a collision
 	 */
 	isColliding(mo) {
-		// In draw() ist x beim Spiegeln negativ, deshalb hier frisch berechnen
 		this.getRealFrame();
 		mo.getRealFrame();
 		return (
@@ -83,7 +93,7 @@ export class MovableObject extends DrawableObject {
 	 * @returns {boolean} true if the object is hurt right now
 	 */
 	isHurt() {
-		let timepassed = new Date().getTime() - this.lastHit; // Difference in ms
+		let timepassed = new Date().getTime() - this.lastHit;
 		timepassed = timepassed / 1000;
 		return timepassed < 1;
 	}
