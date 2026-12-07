@@ -9,20 +9,37 @@ import { IntervalHub } from "./interval-hub.class.js";
 import { HealthBar } from "./health-bar.class.js";
 import { ThrowableObject } from "./throwable-object.class.js";
 
+/**
+ * The game world: holds all objects, runs the game checks and draws everything on the canvas.
+ */
 export class World {
+	/** Pepe, the character. */
 	character = new Character();
+	/** The canvas of the game. */
 	canvas;
+	/** The level with all enemies, clouds, background layers and collectables. */
 	level = level1;
+	/** 2d context of the canvas, used for all drawing. */
 	ctx;
+	/** Saves which keys or touch buttons are pressed. */
 	keyboard;
+	/** Camera shift in px, so the character stays near the left edge (set by the character). */
 	cameraX = 0;
+	/** Status bar for the life of the character. */
 	healthBar = new HealthBar();
+	/** Status bar for the collected coins. */
 	coinBar = new CoinBar();
+	/** Status bar for the collected bottles. */
 	bottleBar = new BottleBar();
+	/** Status bar for the life of the endboss. */
 	endbossBar = new EndbossBar();
+	/** Bottles that were thrown and are not removed yet. */
 	throwableObjects = [];
+	/** Number of coins in the level, used for the coin status bar. */
 	MAX_COINS = 20;
+	/** True once the game is won or lost, so endGame() runs only once. */
 	gameOver = false;
+	/** ID of the last requestAnimationFrame, used to stop drawing at the end. */
 	animationFrame;
 
 	/**
@@ -147,6 +164,7 @@ export class World {
 
 	/**
 	 * Checks collisions with enemies: from above the enemy dies, otherwise the character gets damage.
+	 * The jump comes after the loop, otherwise a chicken next to it would count as a hit from the side.
 	 */
 	checkCollisions() {
 		let stomped = false;
@@ -161,7 +179,6 @@ export class World {
 				this.healthBar.setPercentage(this.character.energy);
 			}
 		});
-		// Nach der Schleife springen, sonst zählt ein Nachbar-Huhn als seitlicher Treffer
 		if (stomped) this.character.jump();
 	}
 
@@ -293,24 +310,25 @@ export class World {
 	/**
 	 * Draws all objects and calls itself again with requestAnimationFrame.
 	 * The order is important here! Note: the elements overlap.
+	 * The context is moved by the camera for the background and the moving objects,
+	 * and moved back for the status bars, so they stay in place.
+	 * The arrow function keeps `this` bound to the world. With a normal function
+	 * the context would be lost and the loop would stop.
 	 */
 	draw() {
 		this.clearCanvas(this.canvas);
 		this.ctx.translate(this.cameraX, 0);
 		this.addObjectsToMap(this.level.backgroundObjects);
 		this.addObjectsToMap(this.level.clouds);
-		this.ctx.translate(-this.cameraX, 0); // Back
+		this.ctx.translate(-this.cameraX, 0);
 		this.drawFixedObjects();
-		this.ctx.translate(this.cameraX, 0); // Forwardss
+		this.ctx.translate(this.cameraX, 0);
 		this.drawMovableObjects();
 		this.ctx.translate(-this.cameraX, 0);
 
-		// Arrow Function bindet `this` an die World-Instanz.
-		// Bei ...function(){this.draw}  ginge der Kontext verloren und die Schleife bricht ab.
 		this.animationFrame = requestAnimationFrame(() => this.draw());
 	}
 
-	// -------------- Space for fixed objects ------------
 	/**
 	 * Draws the status bars that do not move with the camera.
 	 */
