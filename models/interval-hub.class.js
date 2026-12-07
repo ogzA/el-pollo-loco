@@ -1,5 +1,8 @@
+/**
+ * Starts and stops all intervals of the game in one place.
+ */
 export class IntervalHub {
-	// Speichert alle registrierten Interval-IDs
+	/** IDs of all registered intervals. */
 	static allIntervals = [];
 
 	/**

@@ -1,8 +1,16 @@
+/**
+ * Holds all objects of a level.
+ */
 export class Level {
+	/** Chickens, small chickens and the endboss. */
 	enemies;
+	/** Clouds in the sky. */
 	clouds;
+	/** Background layers. */
 	backgroundObjects;
+	/** Bottles and coins to collect. */
 	collectables;
+	/** The character can't walk further right than this x position. */
 	levelEndX = 2500;
 
 	/**

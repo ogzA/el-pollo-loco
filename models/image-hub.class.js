@@ -1,4 +1,8 @@
+/**
+ * Holds the image paths of all animations, grouped by figure and state.
+ */
 export class ImageHub {
+	/** Images of Pepe, the character. */
 	static PEPE = {
 		move: [
 			"./assets/img/2_character_pepe/2_walk/W-21.png",
@@ -59,6 +63,7 @@ export class ImageHub {
 		],
 	};
 
+	/** Images of the endboss (attack is empty). */
 	static ENDBOSS = {
 		move: [
 			"./assets/img/4_enemie_boss_chicken/1_walk/G1.png",
@@ -90,6 +95,7 @@ export class ImageHub {
 		],
 	};
 
+	/** Images of the normal chicken. */
 	static CHICKEN = {
 		move: [
 			"./assets/img/3_enemies_chicken/chicken_normal/1_walk/1_w.png",
@@ -99,6 +105,7 @@ export class ImageHub {
 		dead: ["./assets/img/3_enemies_chicken/chicken_normal/2_dead/dead.png"],
 	};
 
+	/** Images of the small chicken. */
 	static CHICKEN_SMALL = {
 		move: [
 			"./assets/img/3_enemies_chicken/chicken_small/1_walk/1_w.png",
@@ -108,6 +115,7 @@ export class ImageHub {
 		dead: ["./assets/img/3_enemies_chicken/chicken_small/2_dead/dead.png"],
 	};
 
+	/** Images of the clouds. */
 	static CLOUD = {
 		move: [
 			"./assets/img/5_background/layers/4_clouds/1.png",
@@ -115,6 +123,7 @@ export class ImageHub {
 		],
 	};
 
+	/** Background images (empty, not used). */
 	static BACKGROUND = {
 		plain: [],
 		red: [],
@@ -122,6 +131,7 @@ export class ImageHub {
 		sky: [],
 	};
 
+	/** Images of the status bars. The endboss images go from 100 to 0. */
 	static STATUS_BAR = {
 		health: [
 			"./assets/img/7_statusbars/1_statusbar/2_statusbar_health/green/0.png",
@@ -158,6 +168,7 @@ export class ImageHub {
 		],
 	};
 
+	/** Images of the salsa bottle (only straight, flying and splash are used). */
 	static BOTTLES = {
 		left: [],
 		right: ["./assets/img/6_salsa_bottle/2_salsa_bottle_on_ground.png"],
@@ -178,6 +189,7 @@ export class ImageHub {
 		],
 	};
 
+	/** Coin images (empty, not used). */
 	static COINS = {
 		ground: [],
 	};
