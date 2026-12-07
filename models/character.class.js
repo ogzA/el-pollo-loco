@@ -3,29 +3,49 @@ import { ImageHub } from "./image-hub.class.js";
 import { IntervalHub } from "./interval-hub.class.js";
 import { MovableObject } from "./movable-object.class.js";
 
+/**
+ * Pepe, the character that the player controls.
+ */
 export class Character extends MovableObject {
+	/** Images of the walking character. */
 	IMAGES_WALKING = ImageHub.PEPE.move;
+	/** Images of the jump. */
 	IMAGES_JUMPING = ImageHub.PEPE.jump;
+	/** Images of the death. */
 	IMAGES_DEAD = ImageHub.PEPE.dead;
+	/** Images when the character gets damage. */
 	IMAGES_HURT = ImageHub.PEPE.hurt;
+	/** Images when the character stands still. */
 	IMAGES_IDLE = ImageHub.PEPE.idle;
+	/** Images when the character sleeps (after 10 seconds without a key). */
 	IMAGES_LONG_IDLE = ImageHub.PEPE.long_idle;
 
+	/** The world, set by the world. Used for the keyboard, the level and the camera. */
 	world;
+	/** Start position from the top in px. The character falls down to the ground. */
 	y = -100;
+	/** Walking speed in px per move step. */
 	speed = 10;
+	/** Height of the image in px. */
 	height = 350;
+	/** Width of the image in px. */
 	width = 150;
+	/** Space between the image edges and the collision frame in px. */
 	offset = {
 		top: 135,
 		right: 20,
 		bottom: 20,
 		left: 20,
 	};
+	/** Time of the last throw in ms, set by the world. */
 	lastThrow = 0;
+	/** Time of the last jump in ms, used for the jump animation. */
 	lastJump = 0;
+	/** Time of the last key press in ms, used to check if the character sleeps. */
 	lastMove = new Date().getTime();
+	/** Index of the next death image, so the death animation plays only once. */
 	deadImage = 0;
+	/** The character can carry at most this many bottles. */
 	MAX_BOTTLES = 8;
 
 	/**
